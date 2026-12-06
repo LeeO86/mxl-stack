@@ -2,8 +2,8 @@
 
 **Open-source broadcast media functions for [MXL](https://github.com/dmf-mxl/mxl)
 (Media eXchange Layer), the shared-memory media exchange of the EBU Dynamic
-Media Facility (DMF).** Gateways (SMPTE ST 2110, SRT, SDI), a vision mixer,
-an audio mixer, replay, graphics, a multiviewer, scopes, monitoring, AV sync
+Media Facility (DMF).** Gateways (SMPTE ST 2110, SRT, SDI), an intercom
+bridge, a vision mixer, an audio mixer, replay, frame-rate conversion, graphics, a multiviewer, scopes, monitoring, AV sync
 measurement and multi-host replication over MXL Fabrics. Every function is a
 container with AMWA NMOS IS-04/IS-05 (BCP-007-03) control, a web UI and
 Prometheus metrics.
@@ -109,6 +109,7 @@ in the image yet.
 | [mxl-st2110-gateway](https://github.com/LeeO86/mxl-st2110-gateway) | SMPTE ST 2110 (-20, -30, -40, 2022-7) ↔ MXL with MTL/DPDK; two NMOS nodes | Intel E810, DPDK, hugepages, PTP | MIT | ![release](https://img.shields.io/github/v/release/LeeO86/mxl-st2110-gateway?label=) |
 | [mxl-srt-gateway](https://github.com/LeeO86/mxl-srt-gateway) | SRT (MPEG-TS) ingest and egress to and from MXL | CPU; NVDEC/NVENC optional | MIT (image GPL-2.0+, x264/x265) | ![release](https://img.shields.io/github/v/release/LeeO86/mxl-srt-gateway?label=) |
 | [mxl-decklink](https://github.com/LeeO86/mxl-decklink) | Blackmagic DeckLink SDI input and output as MXL flows | DeckLink card, Desktop Video driver | MIT | ![release](https://img.shields.io/github/v/release/LeeO86/mxl-decklink?label=) |
+| [mxl-talktome-bridge](https://github.com/LeeO86/mxl-talktome-bridge) | Bridge to the [TalkToMe](https://github.com/thepoison606/talktome) intercom: talkers as MXL audio, MXL audio and video into TalkToMe, TSL tally | A TalkToMe server; NVENC optional | MIT (image LGPL-2.1+, FFmpeg) | ![release](https://img.shields.io/github/v/release/LeeO86/mxl-talktome-bridge?label=) |
 
 ### Sources and graphics
 
@@ -125,6 +126,7 @@ in the image yet.
 | [mxl-audio-mixer](https://github.com/LeeO86/mxl-audio-mixer) | Broadcast audio engine: routable matrix, channel strips, DSP, loudness, control room, VCAs | CPU | MIT | ![release](https://img.shields.io/github/v/release/LeeO86/mxl-audio-mixer?label=) |
 | [mxl-replay](https://github.com/LeeO86/mxl-replay) | Live slow-motion replay, clip player, shotbox and playlists | NVIDIA GPU recommended; records and plays clips without one | GPL-3.0 | ![release](https://img.shields.io/github/v/release/LeeO86/mxl-replay?label=) |
 | [mxl-color-corrector](https://github.com/LeeO86/mxl-color-corrector) | Colour correction (gain, pedestal, saturation, gamut clip), AVX2/AVX-512 | CPU | MIT | ![release](https://img.shields.io/github/v/release/LeeO86/mxl-color-corrector?label=) |
+| [mxl-frame-rate-converter](https://github.com/LeeO86/mxl-frame-rate-converter) | Motion-compensated frame-rate conversion between 23.98 and 60 progressive (e.g. 59.94 → 50) and deinterlacing of 1080i50/i59.94, 1080 v210 | NVIDIA GPU (CPU blend fallback) | MIT | ![release](https://img.shields.io/github/v/release/LeeO86/mxl-frame-rate-converter?label=) |
 
 FlowXer is developed in its own GitHub account; see its repository for
 releases and licensing.
