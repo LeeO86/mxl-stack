@@ -7,6 +7,8 @@
   release badges instead of version numbers that went stale.
 - Added mxl-avsync (now released) and more complementary projects (MXL
   docs and awesome-mxl, EASY MXL, mxl-k8s, BCP-007-03).
+- Added mxl-talktome-bridge (intercom bridge to TalkToMe) and
+  mxl-frame-rate-converter (frame-rate conversion and deinterlacing).
 - States that this is an independent community project.
 - Compose examples: current releases. mxl-test-player 1.3.1, mxl-scopes 1.2.1,
   mxl-audio-mixer 1.6.0, mxl-replay 1.8.7, mxl-browser-source 1.4.0,
