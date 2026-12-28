@@ -10,6 +10,11 @@
 - Added mxl-talktome-bridge (intercom bridge to TalkToMe) and
   mxl-frame-rate-converter (frame-rate conversion and deinterlacing).
 - States that this is an independent community project.
+- Requirements: ports, GPU use and Kubernetes examples of mxl-avsync,
+  mxl-frame-rate-converter and mxl-talktome-bridge. A 16-channel audio flow
+  needs about 1.2 MB, not 31 MB.
+- The `curl` example for IS-05 used v1.1, which most functions do not offer for
+  MXL. mxl-nmos is licensed MIT or Apache-2.0.
 - Compose examples: current releases. mxl-test-player 1.3.1, mxl-scopes 1.2.1,
   mxl-audio-mixer 1.6.0, mxl-replay 1.8.7, mxl-browser-source 1.4.0,
   mxl-srt-gateway 1.5.1, mxl-fabrics-agent 1.7.4 (the others are unchanged).

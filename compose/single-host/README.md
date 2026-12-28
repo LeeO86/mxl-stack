@@ -82,13 +82,15 @@ It still sends mDNS queries (browse only, no announcement); the static
 registry wins.
 
 Without the crosspoint, find the sender's flow (`flow_id`) and its domain in
-the Query API, then connect a receiver with IS-05:
+the Query API, then connect a receiver with IS-05. The part up to `v1.x` is in the
+`sr-ctrl` control of the receiver's Device (v1.2 for most functions, v1.1 for the
+colour corrector):
 
 ```bash
 curl -X PATCH -H 'content-type: application/json' \
   -d '{"master_enable":true,"activation":{"mode":"activate_immediate"},
        "transport_params":[{"mxl_domain_id":"<domain id>","mxl_flow_id":"<flow id>"}]}' \
-  "http://HOST_IP:<receiver NMOS port>/x-nmos/connection/v1.1/single/receivers/<receiver id>/staged"
+  "http://HOST_IP:<receiver NMOS port>/x-nmos/connection/v1.2/single/receivers/<receiver id>/staged"
 ```
 
 ## What the file sets
