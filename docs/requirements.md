@@ -95,7 +95,7 @@ MXL transport `urn:x-nmos:transport:mxl`, BCP-007-03). Use one static registry:
   a PATCH with `curl` on `single/receivers/<id>/staged` below the address in the
   Device's `sr-ctrl` control also works, and several functions have an IS-05 form
   in their own UI. Most functions offer MXL receivers under IS-05 v1.2 only,
-  mxl-test-player and mxl-color-corrector under v1.1.
+  mxl-color-corrector under v1.1.
 - The crosspoint reads the registry's **Query API** (`P+1`): set it as the
   static registry with that port. A static registry wins over discovery.
 

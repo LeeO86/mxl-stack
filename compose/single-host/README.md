@@ -84,7 +84,7 @@ registry wins.
 Without the crosspoint, find the sender's flow (`flow_id`) and its domain in
 the Query API, then connect a receiver with IS-05. The part up to `v1.x` is in the
 `sr-ctrl` control of the receiver's Device (v1.2 for most functions, v1.1 for the
-test player and the colour corrector):
+colour corrector):
 
 ```bash
 curl -X PATCH -H 'content-type: application/json' \
