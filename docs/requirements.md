@@ -50,7 +50,7 @@ sudo mount /Volumes/mxl
 | 1080p50 v210 | ~5.3 MB/frame | ~53 MB |
 | 2160p50 v210 | ~21 MB/frame | ~210 MB |
 | 1080p50 v210a (fill + key) | | ~1.6x v210 |
-| 16 ch 48 kHz float32 | 64 B/sample | ~31 MB |
+| 16 ch 48 kHz float32 | 64 B/sample | ~1.2 MB |
 | `video/smpte291` (ANC) | 4 KB/grain | ~40 KB |
 
 ```
@@ -92,8 +92,10 @@ MXL transport `urn:x-nmos:transport:mxl`, BCP-007-03). Use one static registry:
   Give each instance a unique, stable seed.
 - Routing needs an IS-05 controller. The examples run
   [dmf-app-nmos-crosspoint](https://github.com/qvest-digital/dmf-app-nmos-crosspoint);
-  `curl` against `/x-nmos/connection/v1.1/single/receivers/<id>/staged` also
-  works, and several functions have an IS-05 form in their own UI.
+  a PATCH with `curl` on `single/receivers/<id>/staged` below the address in the
+  Device's `sr-ctrl` control also works, and several functions have an IS-05 form
+  in their own UI. Most functions offer MXL receivers under IS-05 v1.2 only,
+  mxl-test-player and mxl-color-corrector under v1.1.
 - The crosspoint reads the registry's **Query API** (`P+1`): set it as the
   static registry with that port. A static registry wins over discovery.
 
@@ -142,7 +144,9 @@ sudo sysctl --system
   rendering.
 - Users: multiviewer (CUDA compositor, NVENC preview), replay (NVENC mosaic,
   optical flow), SRT gateway (NVDEC/NVENC), WebRTC monitor and scopes (NVENC
-  previews), browser source (GPU rendering). All of them fall back to the CPU.
+  previews), browser source (GPU rendering), frame-rate converter (motion
+  compensation; without a GPU it only blends), TalkToMe bridge (NVENC). All of
+  them fall back to the CPU.
 - FlowXer renders on the GPU and has no CPU path: one GPU (a time-sliced share
   is enough), about 0.6-0.8 GiB GPU memory plus clips and stingers, and
   1 + number of MEs NVENC sessions for its previews.
@@ -227,7 +231,10 @@ port (`+1`) is the IS-04 WebSocket where a function opens one.
 | mxl-replay | 8150 | 3302, 3303 | TSL 8914/8915; built-in MediaMTX 8854, 8689, 8688, 8489 |
 | mxl-browser-source | 8160 | 3312 | |
 | mxl-scopes | 8170 | 3322 | built-in MediaMTX 8574, 8579, 8578, 8279 |
+| mxl-avsync | 8180 | 3332 | |
 | mxl-audio-mixer | 8190 | 3342 | TSL 8910/8911 (move it next to a multiviewer) |
+| mxl-frame-rate-converter | 8200 | 3352 | |
+| mxl-talktome-bridge | 8210 | 3310, 3311 | TSL 8930/8931 |
 | FlowXer | 9620 GUI (proxies the API); mixer 9610 and engine 9630 on 127.0.0.1 | 3252 (3253 reserved) | built-in MediaMTX 8989 WHEP, 8988 HLS, 8289 ICE; 8654, 9897 on 127.0.0.1 |
 | dmf-app-nmos-crosspoint | 80 by default (`server.port` in `settings.json`; 8099 in the examples) | | |
 
@@ -238,5 +245,5 @@ multiviewer's and audio mixer's TSL ports. Move one side.
 ## Security
 
 The web and NMOS APIs have no authentication. Keep them on a protected network
-or put an authenticating proxy in front. No function stores secrets in its
-configuration export.
+or put an authenticating proxy in front. A configuration export leaves secrets
+out by default.

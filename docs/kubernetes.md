@@ -16,6 +16,9 @@ from those:
 | mxl-replay | [deploy/k8s/deployment.yaml](https://github.com/LeeO86/mxl-replay/blob/main/deploy/k8s/deployment.yaml) |
 | mxl-browser-source | [deploy/mxl-browser-source.yaml](https://github.com/LeeO86/mxl-browser-source/blob/main/deploy/mxl-browser-source.yaml), [-gpu](https://github.com/LeeO86/mxl-browser-source/blob/main/deploy/mxl-browser-source-gpu.yaml) |
 | mxl-audio-mixer | [deploy/k8s/deployment.yaml](https://github.com/LeeO86/mxl-audio-mixer/blob/main/deploy/k8s/deployment.yaml) |
+| mxl-avsync | [deploy/k8s/deployment.yaml](https://github.com/LeeO86/mxl-avsync/blob/main/deploy/k8s/deployment.yaml) |
+| mxl-frame-rate-converter | [deploy/k8s/deployment.yaml](https://github.com/LeeO86/mxl-frame-rate-converter/blob/main/deploy/k8s/deployment.yaml) |
+| mxl-talktome-bridge | [deploy/mxl-talktome-bridge.yaml](https://github.com/LeeO86/mxl-talktome-bridge/blob/main/deploy/mxl-talktome-bridge.yaml) |
 | mxl-fabrics-agent | [deploy/mxl-fabrics-agent.yaml](https://github.com/LeeO86/mxl-fabrics-agent/blob/main/deploy/mxl-fabrics-agent.yaml) (DaemonSet) |
 | FlowXer | [deploy/kubernetes/flowxer.yaml](https://github.com/firesh0ot/FlowXer/blob/main/deploy/kubernetes/flowxer.yaml) (host network), [flowxer-pod-network.yaml](https://github.com/firesh0ot/FlowXer/blob/main/deploy/kubernetes/flowxer-pod-network.yaml) |
 
